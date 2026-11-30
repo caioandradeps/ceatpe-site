@@ -466,3 +466,33 @@ html { scrollbar-color: var(--neutral-400) var(--surface-page); }
 .article { padding: 0 var(--space-4); }
 .campaign-row__art { position: relative; border-radius: var(--radius-md); background: var(--navy-900); min-height: 220px; overflow: hidden; }
 .campaign-row__art .page-hero__hands { left: 50%; right: auto; transform: translateX(-50%); grid-template-columns: repeat(4, 44px); gap: 10px; height: 75%; }
+
+/* ---------- Depoimentos ---------- */
+.quotes { list-style: none; margin: 0; padding: 0; columns: 3 300px; column-gap: var(--space-6); }
+.quote { break-inside: avoid; margin-bottom: var(--space-6); }
+.quote__card { margin: 0; position: relative; background: var(--surface-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); box-shadow: var(--shadow-sm); padding: var(--space-6); display: flex; flex-direction: column; gap: var(--space-5); overflow: hidden; }
+.quote__card::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: var(--c); }
+.quote__text { margin: 0; padding: 0; position: relative; }
+.quote__text::before { content: "\201C"; display: block; height: 34px; font-size: 64px; line-height: 1; font-weight: 800; color: var(--c); margin-bottom: var(--space-2); }
+.quote__text p { margin: 0; font-size: 17px; line-height: 1.65; color: var(--text-heading); font-weight: 500; }
+.quote__shot { position: relative; display: block; border-radius: var(--radius-sm); overflow: hidden; border: 1px solid var(--border-subtle); background: var(--surface-sunken); cursor: zoom-in; }
+.quote__shot img { display: block; width: 100%; height: auto; max-height: 520px; object-fit: contain; }
+.quote__zoom { position: absolute; right: 10px; bottom: 10px; width: 32px; height: 32px; border-radius: var(--radius-sm); background: var(--navy-900); color: #fff; display: grid; place-items: center; opacity: .9; transition: opacity var(--ce-duration-fast) var(--ce-ease); }
+.quote__shot:hover .quote__zoom { opacity: 1; }
+.quote__who { display: flex; align-items: center; gap: var(--space-3); padding-top: var(--space-4); border-top: 1px solid var(--border-subtle); min-width: 0; }
+.quote__avatar { width: 44px; height: 44px; border-radius: 50%; flex-shrink: 0; object-fit: cover; display: grid; place-items: center; font-weight: 700; font-size: 18px; }
+.quote__avatar--red { background: var(--accent-red-subtle); color: var(--accent-red-text); }
+.quote__avatar--gold { background: var(--accent-gold-subtle); color: var(--accent-gold-text); }
+.quote__avatar--green { background: var(--accent-green-subtle); color: var(--accent-green-text); }
+.quote__avatar--blue { background: var(--accent-blue-subtle); color: var(--accent-blue-text); }
+.quote__id { display: flex; flex-direction: column; min-width: 0; }
+.quote__name { font-size: 15px; font-weight: 700; color: var(--text-heading); overflow-wrap: anywhere; }
+.quote__from { font-size: 13px; color: var(--text-muted); overflow-wrap: anywhere; }
+.quotes__more { display: flex; justify-content: center; margin-top: var(--space-4); }
+.lightbox { border: 0; padding: 0; background: transparent; max-width: min(92vw, 1100px); max-height: 92vh; overflow: visible; }
+.lightbox::backdrop { background: var(--surface-overlay); }
+.lightbox img { display: block; max-width: min(92vw, 1100px); max-height: 88vh; width: auto; height: auto; border-radius: var(--radius-md); box-shadow: var(--shadow-lg); background: var(--surface-card); }
+.lightbox__close { position: absolute; top: -48px; right: 0; color: #fff; }
+.lightbox__close:hover { background: rgba(255, 255, 255, .15); }
+.lightbox__close:focus-visible { outline: 2px solid var(--gold-500); outline-offset: 2px; }
+@media (max-width: 640px) { .quote__card { padding: var(--space-5); } .quote__text p { font-size: 16px; } }

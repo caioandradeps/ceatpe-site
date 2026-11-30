@@ -7,6 +7,8 @@ $eventos   = rows('SELECT * FROM eventos WHERE ativo = 1 AND data >= ? ORDER BY 
 $posts     = rows('SELECT * FROM posts WHERE publicado = 1 AND data <= ? ORDER BY data DESC, id DESC LIMIT 3', [date('Y-m-d')]);
 $campanha  = row('SELECT * FROM campanhas WHERE ativo = 1 ORDER BY destaque DESC, id DESC LIMIT 1');
 $parceiros = rows('SELECT * FROM parceiros WHERE ativo = 1 ORDER BY ordem ASC, id ASC');
+try { $depoimentos = rows('SELECT * FROM depoimentos WHERE ativo = 1 ORDER BY ordem ASC, id DESC LIMIT 30'); }
+catch (Throwable $e) { $depoimentos = []; } // tabela é criada na primeira visita ao painel
 
 $ano = setting('ano_fundacao');
 $alcance = setting('alcance');
@@ -161,6 +163,52 @@ page_head('', ['active' => 'inicio']);
       <?php foreach ($eventos as $ev) include __DIR__ . '/inc/partials/evento-item.php'; ?>
     </ol>
   </div>
+</section>
+<?php endif; ?>
+
+<?php if ($depoimentos): $cores = ['red', 'gold', 'green', 'blue']; $visiveis = 6; ?>
+<section class="ce-section testimonials" aria-labelledby="dep-title">
+  <div class="ce-container">
+    <div class="ce-section-head">
+      <div class="ce-section-head__text">
+        <p class="ce-eyebrow">Depoimentos</p>
+        <h2 class="ce-section-head__title" id="dep-title">O que dizem sobre o CEATPE</h2>
+        <p class="ce-section-head__desc">Palavras de quem participou dos cursos, eventos e campanhas.</p>
+      </div>
+    </div>
+    <ul class="quotes" data-quotes>
+      <?php foreach ($depoimentos as $i => $d): $cor = $cores[$i % 4]; ?>
+        <li class="quote" style="--c: var(--accent-<?= $cor ?>)"<?= $i >= $visiveis ? ' hidden data-extra' : '' ?>>
+          <figure class="quote__card">
+            <?php if ($d['imagem']): ?>
+              <a class="quote__shot" href="<?= e(upload_url($d['imagem'])) ?>" target="_blank" rel="noopener" data-lightbox>
+                <img src="<?= e(upload_url($d['imagem'])) ?>" alt="Print do depoimento de <?= e($d['nome']) ?>" loading="lazy">
+                <span class="quote__zoom" aria-hidden="true"><?= icon('search', 16) ?></span>
+              </a>
+            <?php endif; ?>
+            <?php if ($d['texto']): ?>
+              <blockquote class="quote__text"><p><?= nl($d['texto']) ?></p></blockquote>
+            <?php endif; ?>
+            <figcaption class="quote__who">
+              <?php if ($d['foto']): ?>
+                <img class="quote__avatar" src="<?= e(upload_url($d['foto'])) ?>" alt="" width="44" height="44" loading="lazy">
+              <?php else: ?>
+                <span class="quote__avatar quote__avatar--<?= $cor ?>" aria-hidden="true"><?= e(mb_strtoupper(mb_substr($d['nome'], 0, 1))) ?></span>
+              <?php endif; ?>
+              <span class="quote__id"><span class="quote__name"><?= e($d['nome']) ?></span><?php if ($d['origem']): ?><span class="quote__from"><?= e($d['origem']) ?></span><?php endif; ?></span>
+            </figcaption>
+          </figure>
+        </li>
+      <?php endforeach; ?>
+    </ul>
+    <?php if (count($depoimentos) > $visiveis): ?>
+      <div class="quotes__more"><button class="ce-btn ce-btn--secondary ce-btn--md" type="button" data-quotes-more>Ver mais depoimentos<?= icon('chevron-down', 18) ?></button></div>
+    <?php endif; ?>
+  </div>
+  <dialog class="lightbox" data-lightbox-dialog aria-label="Imagem do depoimento">
+    <button class="ce-iconbtn ce-iconbtn--ghost ce-iconbtn--md lightbox__close" type="button" data-lightbox-close><span class="ce-sr">Fechar</span><?= icon('x', 22) ?></button>
+    <img src="" alt="" data-lightbox-img>
+  </dialog>
 </section>
 <?php endif; ?>
 

@@ -125,6 +125,21 @@ function modules(): array {
                 'ativo' => ['Visível no site', 'bool', ['default' => 1]],
             ],
         ],
+        'depoimentos' => [
+            'label' => 'Depoimentos', 'singular' => 'depoimento', 'icon' => 'message-circle',
+            'help' => 'Frases, comentários e prints de quem participou das ações. Aparecem na página inicial. Preencha o texto, a imagem (print) ou os dois.',
+            'order' => 'ordem ASC, id DESC', 'list' => ['nome', 'origem', 'ativo'],
+            'require_one' => ['texto', 'imagem'],
+            'fields' => [
+                'nome'   => ['Nome da pessoa', 'text', ['required' => true, 'max' => 80]],
+                'origem' => ['De onde é', 'text', ['max' => 100, 'help' => 'Cidade, bairro, escola ou projeto. Ex.: Camaragibe, PE · Férias com Robótica']],
+                'texto'  => ['Depoimento', 'textarea', ['max' => 600, 'help' => 'A frase ou o comentário, do jeito que a pessoa falou.']],
+                'imagem' => ['Print ou imagem', 'image', ['help' => 'Print de comentário, mensagem ou post. Aparece inteiro, sem cortes.']],
+                'foto'   => ['Foto da pessoa', 'image', ['help' => 'Opcional. Quadrada, rosto centralizado. Sem foto, mostramos a inicial do nome.']],
+                'ordem'  => ['Ordem', 'int', ['default' => 0]],
+                'ativo'  => ['Visível no site', 'bool', ['default' => 1]],
+            ],
+        ],
         'equipe' => [
             'label' => 'Equipe', 'singular' => 'pessoa', 'icon' => 'users',
             'help' => 'Aparece na página Sobre. A seção só aparece quando houver alguém cadastrado.',

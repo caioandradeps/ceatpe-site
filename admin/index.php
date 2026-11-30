@@ -115,6 +115,11 @@ if ($p === 'mod') {
                 if (!empty($o['required']) && ($v === null || $v === '') && !isset($erros[$k])) $erros[$k] = 'Preencha este campo.';
                 if (!empty($o['max']) && is_string($v) && mb_strlen($v) > $o['max'] && $type !== 'rich') $erros[$k] = "Use no máximo {$o['max']} caracteres (agora tem " . mb_strlen($v) . ').';
             }
+            if (!empty($mod['require_one'])) {
+                $tem = false;
+                foreach ($mod['require_one'] as $rk) if (($vals[$rk] ?? null) !== null && $vals[$rk] !== '') $tem = true;
+                if (!$tem) foreach ($mod['require_one'] as $rk) $erros[$rk] ??= 'Preencha o texto ou envie um print. Pelo menos um dos dois.';
+            }
             $dados = array_merge($dados, $vals);
             if (!$erros) {
                 $vals['atualizado_em'] = now();
